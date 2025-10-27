@@ -138,7 +138,7 @@ def get_page_config(labextensions_path, app_settings_dir=None, logger=None):  # 
 
     for _, ext_data in federated_exts.items():
         if "_build" not in ext_data["jupyterlab"]:
-            logger.warning("%s is not a valid extension" % ext_data["name"])
+            logger.warning(ext_data["name"] % "%s is not a valid extension")
             continue
         extbuild = ext_data["jupyterlab"]["_build"]
         extension = {"name": ext_data["name"], "load": extbuild["load"]}
