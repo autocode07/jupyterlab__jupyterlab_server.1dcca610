@@ -43,8 +43,6 @@ def get_federated_extensions(labextensions_path):
             iglob(pjoin(ext_dir, "[!@]*", "package.json")),
             iglob(pjoin(ext_dir, "@*", "*", "package.json")),
         ):
-            with open(ext_path, encoding="utf-8") as fid:
-                pkgdata = json.load(fid)
             if pkgdata["name"] not in federated_extensions:
                 data = dict(
                     name=pkgdata["name"],
